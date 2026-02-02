@@ -15,28 +15,32 @@ int main(int argc, char* argv[]) {
     std::string apiKey = argv[1];
     CambAIClient client(apiKey);
 
-    auto payload = std::make_shared<CreateTranslationRequestPayload>(); // Verify DubApi uses this or specialized payload
+
     // DubApi::createDubDubPost usually takes EndToEndDubbingRequestPayload?
     
     auto dubPayload = std::make_shared<EndToEndDubbingRequestPayload>();
     dubPayload->setVideoUrl(utility::conversions::to_string_t("https://example.com/video.mp4"));
-    dubPayload->setSourceLanguage(item_Languages::eLanguages::EN_US);
+    
+    auto srcLang = std::make_shared<Languages>();
+    srcLang->setValue(Languages::eLanguages::EN_US);
+    dubPayload->setSourceLanguage(srcLang);
     
     // Target Languages is list
     // dubPayload->setTargetLanguages(...);
-    // Vector of int32 or Languages?
-    // Need to check schema for array handling.
     
     try {
         std::cout << "Starting Dubbing..." << std::endl;
-        auto task = client.getDubApi()->createDubDubPost(dubPayload);
+        // Correct method name: endToEndDubbingDubPost
+        auto task = client.getDubApi()->endToEndDubbingDubPost(dubPayload, boost::none);
         auto result = task.get();
         
         utility::string_t taskId = result->getTaskId();
         std::cout << "Task Created. ID: " << utility::conversions::to_utf8string(taskId) << std::endl;
         
         // Polling
-         std::cout << "Polling implemented similarly via getDubbingStatusDubbingTaskIdGet" << std::endl;
+         // Correct method name: getEndToEndDubbingStatusDubTaskIdGet
+         // auto statusTask = client.getDubApi()->getEndToEndDubbingStatusDubTaskIdGet(taskId, boost::none);
+         std::cout << "Polling implemented similarly via getEndToEndDubbingStatusDubTaskIdGet" << std::endl;
 
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << std::endl;

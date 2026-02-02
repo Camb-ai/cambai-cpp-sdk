@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
     
     try {
         std::cout << "Starting Text-to-Audio..." << std::endl;
-        auto task = client.getTextToAudioApi()->createTextToAudioTextToAudioPost(payload);
+        auto task = client.getTextToAudioApi()->createTextToAudioTextToSoundPost(payload, boost::none, boost::none);
         auto result = task.get();
         
         utility::string_t taskId = result->getTaskId();

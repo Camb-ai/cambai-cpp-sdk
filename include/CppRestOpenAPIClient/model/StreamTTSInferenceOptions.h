@@ -76,6 +76,16 @@ public:
     void unsetSpeaker_similarity();
     void setSpeakerSimilarity(double value);
 
+    double getLocalizeSpeakerWeight() const;
+    bool localizeSpeakerWeightIsSet() const;
+    void unsetLocalize_speaker_weight();
+    void setLocalizeSpeakerWeight(double value);
+
+    bool isAcousticQualityBoost() const;
+    bool acousticQualityBoostIsSet() const;
+    void unsetAcoustic_quality_boost();
+    void setAcousticQualityBoost(bool value);
+
 
 protected:
     boost::optional<double> m_Stability;
@@ -85,6 +95,10 @@ protected:
     boost::optional<int32_t> m_Inference_steps;
 
     boost::optional<double> m_Speaker_similarity;
+
+    boost::optional<double> m_Localize_speaker_weight;
+    
+    boost::optional<bool> m_Acoustic_quality_boost;
 
 };
 

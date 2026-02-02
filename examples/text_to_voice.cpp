@@ -17,9 +17,7 @@ int main(int argc, char* argv[]) {
 
     auto payload = std::make_shared<CreateTextToVoiceRequestPayload>();
     payload->setText(utility::conversions::to_string_t("A voice prompt description"));
-    payload->setGender(std::make_shared<Gender>());
-    // payload->getGender()->setValue(Gender::eGender::MALE); // If applicable
-    payload->setAge(30);
+    payload->setVoiceDescription(utility::conversions::to_string_t("A male voice, around 30 years old, deep and calm."));
 
     try {
         std::cout << "Starting Text-to-Voice..." << std::endl;

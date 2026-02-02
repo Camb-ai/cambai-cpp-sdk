@@ -22,7 +22,7 @@
 
 #include "CppRestOpenAPIClient/ApiClient.h"
 
-#include "CppRestOpenAPIClient/model/AudioOutputFileURLResponse.h"
+
 #include "CppRestOpenAPIClient/model/CreateTextToAudioRequestPayload.h"
 #include "CppRestOpenAPIClient/model/HTTPValidationError.h"
 #include "CppRestOpenAPIClient/HttpContent.h"

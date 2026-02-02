@@ -18,12 +18,17 @@ int main(int argc, char* argv[]) {
     // 1. Create TTS Task
     auto ttsPayload = std::make_shared<CreateTTSRequestPayload>();
     ttsPayload->setText(utility::conversions::to_string_t("Hello from Camb AI C++ SDK!"));
-    ttsPayload->setLanguageId(item_Languages::eLanguages::EN_US); // Using Enum
+    
+    // Set Language correctly using Enum wrapper
+    auto lang = std::make_shared<Languages>();
+    lang->setValue(Languages::eLanguages::EN_US);
+    ttsPayload->setLanguage(lang);
+    
     ttsPayload->setVoiceId(20303); // Example voice
-    // ttsPayload->setSpeechModel? Check fields
 
     try {
-        auto task = client.getTextToSpeechApi()->createTtsTtsPost(ttsPayload);
+        // Pass boost::none for optional runId
+        auto task = client.getTextToSpeechApi()->createTtsTtsPost(ttsPayload, boost::none);
         auto result = task.get(); // Wait for task creation
         
         std::cout << "TTS Task Created. ID: " << utility::conversions::to_utf8string(result->getTaskId()) << std::endl;
@@ -35,19 +40,23 @@ int main(int argc, char* argv[]) {
         while (!finished) {
             std::this_thread::sleep_for(std::chrono::seconds(2));
             
-            auto statusTask = client.getTextToSpeechApi()->getTtsResultTtsTaskIdGet(taskId);
-            auto status = statusTask.get();
+            // Pass boost::none for optional runId
+            auto statusTask = client.getTextToSpeechApi()->getTtsResultTtsTaskIdGet(taskId, boost::none);
+            auto statusResult = statusTask.get();
             
-            // detailedStatus? status?
-            // Check OrchestratorPipelineResult fields
-            // Assuming getStatus() returns string like "SUCCESS", "PENDING"
-            
-            // For now, let's just print status (need to check model)
-             std::cout << "Checking status..." << std::endl;
-             
-             // TODO: Check actual status field in OrchestratorPipelineResult
-             // If success, break
-             finished = true; // Temporary break to avoid infinite loop until I check model
+            // Checking status from OrchestratorPipelineResult
+            if (statusResult->getStatus()) {
+                 auto statusEnum = statusResult->getStatus()->getValue();
+                 if (statusEnum == TaskStatus::eTaskStatus::SUCCESS) {
+                     std::cout << "Task SUCCESS!" << std::endl;
+                     finished = true;
+                 } else if (statusEnum == TaskStatus::eTaskStatus::ERROR) {
+                     std::cout << "Task ERROR!" << std::endl;
+                     finished = true;
+                 } else {
+                     std::cout << "Pending..." << std::endl;
+                 }
+            }
         }
         
     } catch (const std::exception& e) {

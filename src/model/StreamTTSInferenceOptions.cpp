@@ -54,6 +54,14 @@ web::json::value StreamTTSInferenceOptions::toJson() const
         
         val[utility::conversions::to_string_t(_XPLATSTR("speaker_similarity"))] = ModelBase::toJson(m_Speaker_similarity.get());
     }
+    if(m_Localize_speaker_weight.has_value())
+    {
+        val[utility::conversions::to_string_t(_XPLATSTR("localize_speaker_weight"))] = ModelBase::toJson(m_Localize_speaker_weight.get());
+    }
+    if(m_Acoustic_quality_boost.has_value())
+    {
+        val[utility::conversions::to_string_t(_XPLATSTR("acoustic_quality_boost"))] = ModelBase::toJson(m_Acoustic_quality_boost.get());
+    }
 
     return val;
 }
@@ -131,6 +139,14 @@ void StreamTTSInferenceOptions::toMultipart(std::shared_ptr<MultipartFormData> m
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("speaker_similarity")), m_Speaker_similarity.get()));
     }
+    if(m_Localize_speaker_weight.has_value())
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("localize_speaker_weight")), m_Localize_speaker_weight.get()));
+    }
+    if(m_Acoustic_quality_boost.has_value())
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("acoustic_quality_boost")), m_Acoustic_quality_boost.get()));
+    }
 }
 
 bool StreamTTSInferenceOptions::fromMultiPart(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& prefix)
@@ -165,6 +181,18 @@ bool StreamTTSInferenceOptions::fromMultiPart(std::shared_ptr<MultipartFormData>
         double refVal_setSpeakerSimilarity;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("speaker_similarity"))), refVal_setSpeakerSimilarity );
         setSpeakerSimilarity(refVal_setSpeakerSimilarity);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("localize_speaker_weight"))))
+    {
+        double refVal_setLocalizeSpeakerWeight;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("localize_speaker_weight"))), refVal_setLocalizeSpeakerWeight );
+        setLocalizeSpeakerWeight(refVal_setLocalizeSpeakerWeight);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("acoustic_quality_boost"))))
+    {
+        bool refVal_setAcousticQualityBoost;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("acoustic_quality_boost"))), refVal_setAcousticQualityBoost );
+        setAcousticQualityBoost(refVal_setAcousticQualityBoost);
     }
     return ok;
 }
@@ -245,6 +273,46 @@ bool StreamTTSInferenceOptions::speakerSimilarityIsSet() const
 void StreamTTSInferenceOptions::unsetSpeaker_similarity()
 {
     m_Speaker_similarity.reset();
+}
+
+double StreamTTSInferenceOptions::getLocalizeSpeakerWeight() const
+{
+    return m_Localize_speaker_weight.get();
+}
+
+void StreamTTSInferenceOptions::setLocalizeSpeakerWeight(double value)
+{
+    m_Localize_speaker_weight = value;
+}
+
+bool StreamTTSInferenceOptions::localizeSpeakerWeightIsSet() const
+{
+    return m_Localize_speaker_weight.has_value();
+}
+
+void StreamTTSInferenceOptions::unsetLocalize_speaker_weight()
+{
+    m_Localize_speaker_weight.reset();
+}
+
+bool StreamTTSInferenceOptions::isAcousticQualityBoost() const
+{
+    return m_Acoustic_quality_boost.get();
+}
+
+void StreamTTSInferenceOptions::setAcousticQualityBoost(bool value)
+{
+    m_Acoustic_quality_boost = value;
+}
+
+bool StreamTTSInferenceOptions::acousticQualityBoostIsSet() const
+{
+    return m_Acoustic_quality_boost.has_value();
+}
+
+void StreamTTSInferenceOptions::unsetAcoustic_quality_boost()
+{
+    m_Acoustic_quality_boost.reset();
 }
 
 }

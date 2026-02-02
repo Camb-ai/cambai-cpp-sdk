@@ -66,11 +66,17 @@ public:
     void unsetMaintain_source_accent();
     void setMaintainSourceAccent(bool value);
 
+    bool isApplyRefLoudnessNorm() const;
+    bool applyRefLoudnessNormIsSet() const;
+    void unsetApply_current_loudness_norm();
+    void setApplyRefLoudnessNorm(bool value);
+
 
 protected:
     boost::optional<bool> m_Enhance_reference_audio_quality;
 
     boost::optional<bool> m_Maintain_source_accent;
+    boost::optional<bool> m_Apply_ref_loudness_norm;
 
 };
 

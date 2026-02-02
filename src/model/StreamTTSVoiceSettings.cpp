@@ -44,6 +44,10 @@ web::json::value StreamTTSVoiceSettings::toJson() const
         
         val[utility::conversions::to_string_t(_XPLATSTR("maintain_source_accent"))] = ModelBase::toJson(m_Maintain_source_accent.get());
     }
+    if(m_Apply_ref_loudness_norm.has_value())
+    {
+        val[utility::conversions::to_string_t(_XPLATSTR("apply_ref_loudness_norm"))] = ModelBase::toJson(m_Apply_ref_loudness_norm.get());
+    }
 
     return val;
 }
@@ -91,6 +95,10 @@ void StreamTTSVoiceSettings::toMultipart(std::shared_ptr<MultipartFormData> mult
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("maintain_source_accent")), m_Maintain_source_accent.get()));
     }
+    if(m_Apply_ref_loudness_norm.has_value())
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("apply_ref_loudness_norm")), m_Apply_ref_loudness_norm.get()));
+    }
 }
 
 bool StreamTTSVoiceSettings::fromMultiPart(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& prefix)
@@ -113,6 +121,12 @@ bool StreamTTSVoiceSettings::fromMultiPart(std::shared_ptr<MultipartFormData> mu
         bool refVal_setMaintainSourceAccent;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("maintain_source_accent"))), refVal_setMaintainSourceAccent );
         setMaintainSourceAccent(refVal_setMaintainSourceAccent);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("apply_ref_loudness_norm"))))
+    {
+        bool refVal_setApplyRefLoudnessNorm;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("apply_ref_loudness_norm"))), refVal_setApplyRefLoudnessNorm );
+        setApplyRefLoudnessNorm(refVal_setApplyRefLoudnessNorm);
     }
     return ok;
 }
@@ -155,6 +169,26 @@ bool StreamTTSVoiceSettings::maintainSourceAccentIsSet() const
 void StreamTTSVoiceSettings::unsetMaintain_source_accent()
 {
     m_Maintain_source_accent.reset();
+}
+
+bool StreamTTSVoiceSettings::isApplyRefLoudnessNorm() const
+{
+    return m_Apply_ref_loudness_norm.get();
+}
+
+void StreamTTSVoiceSettings::setApplyRefLoudnessNorm(bool value)
+{
+    m_Apply_ref_loudness_norm = value;
+}
+
+bool StreamTTSVoiceSettings::applyRefLoudnessNormIsSet() const
+{
+    return m_Apply_ref_loudness_norm.has_value();
+}
+
+void StreamTTSVoiceSettings::unsetApply_current_loudness_norm()
+{
+    m_Apply_ref_loudness_norm.reset();
 }
 
 }
