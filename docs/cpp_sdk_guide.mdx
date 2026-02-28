@@ -66,7 +66,7 @@ int main() {
     lang->setValue(Languages::eLanguages::EN_US);
     payload->setLanguage(lang);
     
-    payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-8-flash"));
 
     try {
         auto task = client.getTextToSpeechApi()->ttsTtsStreamPost(payload);
@@ -90,7 +90,7 @@ Camb.ai offers three MARS models optimized for different use cases:
 <Tabs>
   <Tab title="MARS Flash">
     ```cpp
-    payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-8-flash"));
     ```
 
     **Best for:** Real-time voice agents, low-latency applications
@@ -99,7 +99,7 @@ Camb.ai offers three MARS models optimized for different use cases:
   </Tab>
   <Tab title="MARS Pro">
     ```cpp
-    payload->setSpeechModel(utility::conversions::to_string_t("mars-pro"));
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-8-pro"));
     ```
 
     **Best for:** Audio production, high-quality content
@@ -108,7 +108,7 @@ Camb.ai offers three MARS models optimized for different use cases:
   </Tab>
   <Tab title="MARS Instruct">
     ```cpp
-    payload->setSpeechModel(utility::conversions::to_string_t("mars-instruct"));
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-8-instruct"));
     payload->setUserInstructions(utility::conversions::to_string_t("Speak in a warm tone"));
     ```
 

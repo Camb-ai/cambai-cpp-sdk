@@ -18,11 +18,13 @@ The Camb.ai C++ SDK provides a high-performance interface to integrate text-to-s
 ### Installation Steps
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/Camb-ai/cambai-cpp-sdk.git
 ```
 
-2. Add to your `CMakeLists.txt`:
+1. Add to your `CMakeLists.txt`:
+
 ```cmake
 add_subdirectory(cambai-cpp-sdk)
 target_link_libraries(your_app PRIVATE CppRestOpenAPIClient)
@@ -62,7 +64,7 @@ int main() {
     lang->setValue(Languages::eLanguages::EN_US);
     payload->setLanguage(lang);
     
-    payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-8-flash"));
 
     try {
         auto task = client.getTextToSpeechApi()->ttsTtsStreamPost(payload);
@@ -84,7 +86,7 @@ Camb.ai offers three MARS models optimized for different use cases:
 ### MARS Flash
 
 ```cpp
-payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
+payload->setSpeechModel(utility::conversions::to_string_t("mars-8-flash"));
 ```
 
 **Best for**: Real-time voice agents, low-latency applications  
@@ -93,7 +95,7 @@ payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
 ### MARS Pro
 
 ```cpp
-payload->setSpeechModel(utility::conversions::to_string_t("mars-pro"));
+payload->setSpeechModel(utility::conversions::to_string_t("mars-8-pro"));
 ```
 
 **Best for**: Audio production, high-quality content  
@@ -102,7 +104,7 @@ payload->setSpeechModel(utility::conversions::to_string_t("mars-pro"));
 ### MARS Instruct
 
 ```cpp
-payload->setSpeechModel(utility::conversions::to_string_t("mars-instruct"));
+payload->setSpeechModel(utility::conversions::to_string_t("mars-8-instruct"));
 payload->setUserInstructions(utility::conversions::to_string_t("Speak in a warm tone"));
 ```
 
@@ -167,6 +169,6 @@ client.setTtsProvider(baseten);
 
 ## Resources
 
-*   [GitHub: camb-ai/cambai-cpp-sdk](https://github.com/Camb-ai/cambai-cpp-sdk)
-*   [SDK Examples](https://github.com/Camb-ai/cambai-cpp-sdk/tree/master/examples)
-*   [API Reference](https://docs.camb.ai/api-reference/endpoint/create-tts-stream)
+- [GitHub: camb-ai/cambai-cpp-sdk](https://github.com/Camb-ai/cambai-cpp-sdk)
+- [SDK Examples](https://github.com/Camb-ai/cambai-cpp-sdk/tree/master/examples)
+- [API Reference](https://docs.camb.ai/api-reference/endpoint/create-tts-stream)
