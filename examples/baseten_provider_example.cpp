@@ -70,8 +70,6 @@ int main(int argc, char *argv[]) {
   lang->setValue(Languages::eLanguages::EN_US);
   payload->setLanguage(lang);
 
-  payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
-
   try {
     std::cout << "Calling TTS via Client with Baseten Provider..." << std::endl;
     auto task = client.tts()->tts(payload);

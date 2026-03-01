@@ -26,7 +26,6 @@ int main(int argc, char *argv[]) {
   ttsPayload->setLanguage(lang);
 
   ttsPayload->setVoiceId(20303); // Example voice
-  ttsPayload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
 
   try {
     // Pass boost::none for optional runId
