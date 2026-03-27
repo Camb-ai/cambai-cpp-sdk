@@ -99,13 +99,36 @@ NOTE: Check `examples/` directory for full runnable files.
 Convert text into spoken audio.
 
 ```cpp
-auto payload = std::make_shared<CreateTTSRequestPayload>();
-payload->setText(utility::conversions::to_string_t("Hello World"));
-payload->setVoiceId(20303);
-payload->setLanguage(std::make_shared<Languages>(Languages::eLanguages::EN_US));
+#include "CambAIClient.h"
+#include <iostream>
 
-auto task = client.tts()->tts(payload);
-auto result = task.get(); // Wait for Task ID
+using namespace cambai;
+using namespace org::openapitools::client::model;
+
+int main() {
+    CambAIClient client(getenv("CAMB_API_KEY"));
+
+    auto payload = std::make_shared<CreateStreamTTSRequestPayload>();
+    payload->setText(utility::conversions::to_string_t("Hello! Welcome to Camb.ai."));
+    payload->setVoiceId(147320);
+    
+    auto lang = std::make_shared<Languages>();
+    lang->setValue(Languages::eLanguages::EN_US);
+    payload->setLanguage(lang);
+    
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
+
+    try {
+        auto task = client.getTextToSpeechApi()->ttsTtsStreamPost(payload);
+        auto result = task.get();
+        // Result contains the audio data
+        std::cout << "Successfully initiated TTS stream." << std::endl;
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+    }
+
+    return 0;
+}
 ```
 
 ### 2. Text-to-Voice (Generative Voice)

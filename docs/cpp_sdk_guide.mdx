@@ -1,6 +1,8 @@
-# C++ SDK Quickstart
-
-Get started with the Camb.ai C++ SDK in minutes
+---
+title: "C++ SDK Quickstart"
+description: "Get started with the Camb.ai C++ SDK in minutes"
+icon: "cpp"
+---
 
 ## Overview
 
@@ -17,9 +19,13 @@ The Camb.ai C++ SDK provides a high-performance interface to integrate text-to-s
 
 ### Installation Steps
 
-1. Clone the repository:
+1. Clone the repository and build it:
 ```bash
 git clone https://github.com/Camb-ai/cambai-cpp-sdk.git
+cd cambai-cpp-sdk
+mkdir build && cd build
+cmake ..
+make
 ```
 
 2. Add to your `CMakeLists.txt`:
@@ -27,6 +33,8 @@ git clone https://github.com/Camb-ai/cambai-cpp-sdk.git
 add_subdirectory(cambai-cpp-sdk)
 target_link_libraries(your_app PRIVATE CppRestOpenAPIClient)
 ```
+
+---
 
 ## Authentication
 
@@ -77,37 +85,44 @@ int main() {
 }
 ```
 
+---
+
 ## Choosing a Model
 
 Camb.ai offers three MARS models optimized for different use cases:
 
-### MARS Flash
+<Tabs>
+  <Tab title="MARS Flash">
+    ```cpp
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
+    ```
 
-```cpp
-payload->setSpeechModel(utility::conversions::to_string_t("mars-flash"));
-```
+    **Best for:** Real-time voice agents, low-latency applications
 
-**Best for**: Real-time voice agents, low-latency applications  
-**Sample rate**: 22.05kHz
+    **Sample rate:** 22.05kHz
+  </Tab>
+  <Tab title="MARS Pro">
+    ```cpp
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-pro"));
+    ```
 
-### MARS Pro
+    **Best for:** Audio production, high-quality content
 
-```cpp
-payload->setSpeechModel(utility::conversions::to_string_t("mars-pro"));
-```
+    **Sample rate:** 48kHz
+  </Tab>
+  <Tab title="MARS Instruct">
+    ```cpp
+    payload->setSpeechModel(utility::conversions::to_string_t("mars-instruct"));
+    payload->setUserInstructions(utility::conversions::to_string_t("Speak in a warm tone"));
+    ```
 
-**Best for**: Audio production, high-quality content  
-**Sample rate**: 48kHz
+    **Best for:** Fine-grained control over tone and style
 
-### MARS Instruct
+    **Sample rate:** 22.05kHz
+  </Tab>
+</Tabs>
 
-```cpp
-payload->setSpeechModel(utility::conversions::to_string_t("mars-instruct"));
-payload->setUserInstructions(utility::conversions::to_string_t("Speak in a warm tone"));
-```
-
-**Best for**: Fine-grained control over tone and style  
-**Sample rate**: 22.05kHz
+---
 
 ## Listing Available Voices
 
@@ -122,6 +137,8 @@ for (const auto& voice : voices) {
 }
 ```
 
+---
+
 ## Language Support
 
 Specify the language using the `Languages` enum wrapper:
@@ -134,6 +151,8 @@ payload->setLanguage(lang);
 lang->setValue(Languages::eLanguages::ES_ES); // Spanish
 payload->setLanguage(lang);
 ```
+
+---
 
 ## Error Handling
 
@@ -158,12 +177,26 @@ auto baseten = std::make_shared<BasetenProvider>("YOUR_BASETEN_API_KEY", "YOUR_B
 client.setTtsProvider(baseten);
 ```
 
+---
+
 ## Next Steps
 
-| | |
-| --- | --- |
-| **🎙️ Voice Agents** <br> Build real-time voice agents with Pipecat <br> [Learn more](/tutorials/pipecat) | **🔗 LiveKit Integration** <br> Create voice agents with LiveKit <br> [Learn more](/tutorials/livekit) |
-| **📄 API Reference** <br> Explore the full TTS API <br> [Learn more](/api-reference/endpoint/create-tts-stream) | **🔊 Voice Library** <br> Browse available voices <br> [Learn more](/api-reference/endpoint/list-voices) |
+<CardGroup cols={2}>
+  <Card title="Voice Agents" icon="/images/pipecat-orange.svg" href="/tutorials/pipecat">
+    Build real-time voice agents with Pipecat
+  </Card>
+  <Card title="LiveKit Integration" icon="/images/livekit-orange.svg" href="/tutorials/livekit">
+    Create voice agents with LiveKit
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference/endpoint/create-tts-stream">
+    Explore the full TTS API
+  </Card>
+  <Card title="Voice Library" icon="speech" href="/api-reference/endpoint/list-voices">
+    Browse available voices
+  </Card>
+</CardGroup>
+
+---
 
 ## Resources
 

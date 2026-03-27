@@ -107,3 +107,6 @@ target_link_libraries(example_dubbing PRIVATE ${PROJECT_NAME})
 
 add_executable(example_baseten examples/baseten_provider_example.cpp)
 target_link_libraries(example_baseten PRIVATE ${PROJECT_NAME})
+
+add_executable(example_streaming_tts examples/streaming_tts.cpp)
+target_link_libraries(example_streaming_tts PRIVATE ${PROJECT_NAME})
