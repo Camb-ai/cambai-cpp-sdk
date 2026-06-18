@@ -118,10 +118,10 @@ outputConfig->setFormat(outputFormat);
 
 auto payload = std::make_shared<CreateStreamTTSRequestPayload>();
 payload->setText(utility::conversions::to_string_t("[warm, friendly] Great to meet you!"));
-payload->setVoiceId(20303);
+payload->setVoiceId(147320);
 payload->setLanguage(CreateStreamTTSRequestPayload::LanguageEnum::EN_US);
 payload->setSpeechModel(CreateStreamTTSRequestPayload::Speech_modelEnum::MARS_8_INSTRUCT);
-payload->setUserInstructions(utility::conversions::to_string_t("Speak warmly and with enthusiasm."));
+payload->setUserInstructions(utility::conversions::to_string_t("Speak in a warm tone"));
 payload->setOutputConfiguration(outputConfig);
 
 auto task = client.getTextToSpeechApi()->ttsTtsStreamPost(payload);
