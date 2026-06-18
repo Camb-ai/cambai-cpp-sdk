@@ -94,6 +94,39 @@ int main() {
 
 NOTE: Check `examples/` directory for full runnable files.
 
+#### Streaming TTS request options
+
+`client.getTextToSpeechApi()->ttsTtsStreamPost(...)` accepts the core request fields plus optional controls for model behavior and output format:
+
+| Field | Description |
+| :--- | :--- |
+| `setText(...)` | Text to synthesize. For MARS Instruct, you can include inline emotion or pacing tags. |
+| `setLanguage(...)` | Locale such as `CreateStreamTTSRequestPayload::LanguageEnum::EN_US`. |
+| `setVoiceId(...)` | Voice profile ID from the voice list APIs. |
+| `setSpeechModel(...)` | Model to use, such as `MARS_8`, `MARS_8_INSTRUCT`, or `MARS_8_FLASH`. |
+| `setUserInstructions(...)` | Adds style, tone, pronunciation, or delivery guidance for the request. Available only with MARS Instruct. |
+| `setOutputConfiguration(...)` | Output settings such as audio format, duration, and enhancement. |
+| `setVoiceSettings(...)` | Voice behavior controls such as reference enhancement or accent preservation. |
+| `setInferenceOptions(...)` | Advanced generation controls for supported models. |
+| `setEnhanceNamedEntitiesPronunciation(...)` | Improves pronunciation for names and other named entities when supported. |
+
+```cpp
+auto outputConfig = std::make_shared<StreamTTSOutputConfiguration>();
+auto outputFormat = std::make_shared<OutputFormat>();
+outputFormat->setValue(OutputFormat::eOutputFormat::WAV);
+outputConfig->setFormat(outputFormat);
+
+auto payload = std::make_shared<CreateStreamTTSRequestPayload>();
+payload->setText(utility::conversions::to_string_t("[warm, friendly] Great to meet you!"));
+payload->setVoiceId(147320);
+payload->setLanguage(CreateStreamTTSRequestPayload::LanguageEnum::EN_US);
+payload->setSpeechModel(CreateStreamTTSRequestPayload::Speech_modelEnum::MARS_8_INSTRUCT);
+payload->setUserInstructions(utility::conversions::to_string_t("Speak in a warm tone"));
+payload->setOutputConfiguration(outputConfig);
+
+auto task = client.getTextToSpeechApi()->ttsTtsStreamPost(payload);
+```
+
 ### 1. Text-to-Speech (TTS)
 
 Convert text into spoken audio.
