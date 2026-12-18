@@ -4,8 +4,9 @@
 
 `endToEndDubbingDubPost(payload, boost::none)` calls `POST /apis/dub`.
 The [request model](EndToEndDubbingRequestPayload.md) accepts optional `mode`
-and `prompt`. Omit mode or set `standard` to keep the existing pipeline.
-With `agentic`, an AI dubbing agent creates the project, translates, voices,
+and `prompt`. Omit mode or set `EndToEndDubbingRequestPayload::ModeEnum::STANDARD`
+to keep the existing pipeline. Set `ModeEnum::AGENTIC` for the `agentic` wire value.
+An AI dubbing agent then creates the project, translates, voices,
 reviews its takes and renders. All existing request options keep their meaning.
 A target language is required in agentic mode. The optional prompt adds direction
 and is ignored in standard mode.

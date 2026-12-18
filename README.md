@@ -133,7 +133,8 @@ auto task = client.getTextToAudioApi()->createTextToAudioTextToAudioPost(payload
 
 ### 4. End-to-End Dubbing
 
-Dub videos. Omit `mode` for the existing standard pipeline, or set `standard` explicitly.
+Dub videos. Omit `mode` for the existing standard pipeline, or set
+`EndToEndDubbingRequestPayload::ModeEnum::STANDARD` explicitly.
 
 ```cpp
 auto payload = std::make_shared<EndToEndDubbingRequestPayload>();
@@ -146,13 +147,15 @@ target->setValue(Languages::eLanguages::ES_ES);
 payload->setTargetLanguage(target);
 
 // Optional: let the dubbing agent translate, voice, review and render.
-payload->setMode(utility::conversions::to_string_t("agentic"));
+payload->setMode(EndToEndDubbingRequestPayload::ModeEnum::AGENTIC);
 payload->setPrompt(utility::conversions::to_string_t("Keep the tone formal."));
 
 auto task = client.getDubApi()->endToEndDubbingDubPost(payload, boost::none);
 ```
 
-`mode` and `prompt` are sent only when set. The server accepts `standard` or `agentic`.
+`mode` and `prompt` are sent only when set. The nested `ModeEnum` maps `STANDARD`
+and `AGENTIC` to wire strings `standard` and `agentic`. Unknown mode strings throw
+`std::invalid_argument` during JSON or multipart parsing, like other generated enums.
 `prompt` is optional direction for agentic mode and is ignored in standard mode.
 It does not replace `target_language` or `target_languages`. Agentic mode requires
 one of these fields, otherwise the API returns HTTP 400.

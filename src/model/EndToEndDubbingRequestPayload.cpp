@@ -20,6 +20,7 @@ namespace model {
 
 EndToEndDubbingRequestPayload::EndToEndDubbingRequestPayload()
 {
+    m_ModeIsSet = false;
     m_Video_url = utility::conversions::to_string_t("");
     m_Video_urlIsSet = false;
     m_Source_languageIsSet = false;
@@ -37,9 +38,10 @@ void EndToEndDubbingRequestPayload::validate()
 web::json::value EndToEndDubbingRequestPayload::toJson() const
 {
     web::json::value val = web::json::value::object();
-    if(m_Mode.has_value())
+    if(m_ModeIsSet)
     {
-        val[utility::conversions::to_string_t(_XPLATSTR("mode"))] = ModelBase::toJson(m_Mode.get());
+        utility::string_t refVal = fromModeEnum(m_Mode);
+        val[utility::conversions::to_string_t(_XPLATSTR("mode"))] = ModelBase::toJson(refVal);
     }
     if(m_Prompt.has_value())
     {
@@ -114,7 +116,7 @@ bool EndToEndDubbingRequestPayload::fromJson(const web::json::value& val)
         {
             utility::string_t refVal_setMode;
             ok &= ModelBase::fromJson(fieldValue, refVal_setMode);
-            setMode(refVal_setMode);
+            setMode(toModeEnum(refVal_setMode));
         }
     }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("prompt"))))
@@ -258,9 +260,9 @@ void EndToEndDubbingRequestPayload::toMultipart(std::shared_ptr<MultipartFormDat
     {
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
-    if(m_Mode.has_value())
+    if(m_ModeIsSet)
     {
-        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("mode")), m_Mode.get()));
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("mode")), fromModeEnum(m_Mode)));
     }
     if(m_Prompt.has_value())
     {
@@ -325,7 +327,7 @@ bool EndToEndDubbingRequestPayload::fromMultiPart(std::shared_ptr<MultipartFormD
     {
         utility::string_t refVal_setMode;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("mode"))), refVal_setMode );
-        setMode(refVal_setMode);
+        setMode(toModeEnum(refVal_setMode));
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("prompt"))))
     {
@@ -403,24 +405,47 @@ bool EndToEndDubbingRequestPayload::fromMultiPart(std::shared_ptr<MultipartFormD
 }
 
 
-utility::string_t EndToEndDubbingRequestPayload::getMode() const
+EndToEndDubbingRequestPayload::ModeEnum EndToEndDubbingRequestPayload::toModeEnum(const utility::string_t& value) const
 {
-    return m_Mode.get();
+    if (value == utility::conversions::to_string_t("standard")) {
+        return ModeEnum::STANDARD;
+    }
+
+    if (value == utility::conversions::to_string_t("agentic")) {
+        return ModeEnum::AGENTIC;
+    }
+
+    throw std::invalid_argument("Invalid value for conversion to ModeEnum");
 }
 
-void EndToEndDubbingRequestPayload::setMode(const utility::string_t& value)
+const utility::string_t EndToEndDubbingRequestPayload::fromModeEnum(const ModeEnum value) const
+{
+    switch(value)
+    {
+        case ModeEnum::STANDARD: return utility::conversions::to_string_t("standard");
+        case ModeEnum::AGENTIC: return utility::conversions::to_string_t("agentic");
+    }
+}
+
+EndToEndDubbingRequestPayload::ModeEnum EndToEndDubbingRequestPayload::getMode() const
+{
+    return m_Mode;
+}
+
+void EndToEndDubbingRequestPayload::setMode(const ModeEnum value)
 {
     m_Mode = value;
+    m_ModeIsSet = true;
 }
 
 bool EndToEndDubbingRequestPayload::modeIsSet() const
 {
-    return m_Mode.has_value();
+    return m_ModeIsSet;
 }
 
 void EndToEndDubbingRequestPayload::unsetMode()
 {
-    m_Mode.reset();
+    m_ModeIsSet = false;
 }
 
 utility::string_t EndToEndDubbingRequestPayload::getPrompt() const

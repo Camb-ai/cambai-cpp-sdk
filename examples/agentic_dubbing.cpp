@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
     auto target = std::make_shared<Languages>();
     target->setValue(Languages::eLanguages::ES_ES);
     payload->setTargetLanguage(target);
-    payload->setMode(utility::conversions::to_string_t("agentic"));
+    payload->setMode(EndToEndDubbingRequestPayload::ModeEnum::AGENTIC);
     payload->setPrompt(utility::conversions::to_string_t("Keep the tone formal."));
 
     try {
