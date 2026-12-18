@@ -105,5 +105,15 @@ target_link_libraries(example_text_to_audio PRIVATE ${PROJECT_NAME})
 add_executable(example_dubbing examples/dubbing.cpp)
 target_link_libraries(example_dubbing PRIVATE ${PROJECT_NAME})
 
+add_executable(example_agentic_dubbing examples/agentic_dubbing.cpp)
+target_link_libraries(example_agentic_dubbing PRIVATE ${PROJECT_NAME})
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(test_agentic_dubbing tests/agentic_dubbing.cpp)
+    target_link_libraries(test_agentic_dubbing PRIVATE ${PROJECT_NAME})
+    add_test(NAME agentic_dubbing COMMAND test_agentic_dubbing)
+endif()
+
 add_executable(example_baseten examples/baseten_provider_example.cpp)
 target_link_libraries(example_baseten PRIVATE ${PROJECT_NAME})

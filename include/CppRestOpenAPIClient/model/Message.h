@@ -56,6 +56,8 @@ public:
 
 
 protected:
+    // Preserve arbitrary status details, including agentic side/detail/agent objects.
+    web::json::value m_Value;
 };
 
 

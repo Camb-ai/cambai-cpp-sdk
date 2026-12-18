@@ -57,6 +57,27 @@ public:
     /// EndToEndDubbingRequestPayload members
 
 
+    enum class ModeEnum
+    {
+        STANDARD,
+        AGENTIC,
+    };
+
+    ModeEnum toModeEnum(const utility::string_t& value) const;
+    const utility::string_t fromModeEnum(const ModeEnum value) const;
+
+    /// Optional dubbing mode: standard (server default) or agentic.
+    ModeEnum getMode() const;
+    bool modeIsSet() const;
+    void unsetMode();
+    void setMode(const ModeEnum value);
+
+    /// Optional direction used only in agentic mode, in addition to target languages.
+    utility::string_t getPrompt() const;
+    bool promptIsSet() const;
+    void unsetPrompt();
+    void setPrompt(const utility::string_t& value);
+
     utility::string_t getProjectName() const;
     bool projectNameIsSet() const;
     void unsetProject_name();
@@ -114,6 +135,11 @@ public:
 
 
 protected:
+    ModeEnum m_Mode;
+    bool m_ModeIsSet;
+
+    boost::optional<utility::string_t> m_Prompt;
+
     boost::optional<utility::string_t> m_Project_name;
 
     boost::optional<utility::string_t> m_Project_description;

@@ -19,6 +19,7 @@ namespace client {
 namespace model {
 
 Message::Message()
+    : m_Value(web::json::value::object())
 {
 }
 
@@ -33,15 +34,13 @@ void Message::validate()
 
 web::json::value Message::toJson() const
 {
-    web::json::value val = web::json::value::object();
-
-    return val;
+    return m_Value;
 }
 
 bool Message::fromJson(const web::json::value& val)
 {
-    bool ok = true;
-    return ok;
+    m_Value = val;
+    return true;
 }
 
 void Message::toMultipart(std::shared_ptr<MultipartFormData> multipart, const utility::string_t& prefix) const
