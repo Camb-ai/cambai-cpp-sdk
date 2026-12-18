@@ -37,6 +37,14 @@ void EndToEndDubbingRequestPayload::validate()
 web::json::value EndToEndDubbingRequestPayload::toJson() const
 {
     web::json::value val = web::json::value::object();
+    if(m_Mode.has_value())
+    {
+        val[utility::conversions::to_string_t(_XPLATSTR("mode"))] = ModelBase::toJson(m_Mode.get());
+    }
+    if(m_Prompt.has_value())
+    {
+        val[utility::conversions::to_string_t(_XPLATSTR("prompt"))] = ModelBase::toJson(m_Prompt.get());
+    }
     if(m_Project_name.has_value())
     {
         
@@ -99,6 +107,26 @@ web::json::value EndToEndDubbingRequestPayload::toJson() const
 bool EndToEndDubbingRequestPayload::fromJson(const web::json::value& val)
 {
     bool ok = true;
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("mode"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("mode")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setMode;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setMode);
+            setMode(refVal_setMode);
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("prompt"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("prompt")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setPrompt;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setPrompt);
+            setPrompt(refVal_setPrompt);
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("project_name"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("project_name")));
@@ -230,6 +258,14 @@ void EndToEndDubbingRequestPayload::toMultipart(std::shared_ptr<MultipartFormDat
     {
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
+    if(m_Mode.has_value())
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("mode")), m_Mode.get()));
+    }
+    if(m_Prompt.has_value())
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("prompt")), m_Prompt.get()));
+    }
     if(m_Project_name.has_value())
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("project_name")), m_Project_name.get()));
@@ -285,6 +321,18 @@ bool EndToEndDubbingRequestPayload::fromMultiPart(std::shared_ptr<MultipartFormD
         namePrefix += utility::conversions::to_string_t(_XPLATSTR("."));
     }
 
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("mode"))))
+    {
+        utility::string_t refVal_setMode;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("mode"))), refVal_setMode );
+        setMode(refVal_setMode);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("prompt"))))
+    {
+        utility::string_t refVal_setPrompt;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("prompt"))), refVal_setPrompt );
+        setPrompt(refVal_setPrompt);
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("project_name"))))
     {
         utility::string_t refVal_setProjectName;
@@ -354,6 +402,46 @@ bool EndToEndDubbingRequestPayload::fromMultiPart(std::shared_ptr<MultipartFormD
     return ok;
 }
 
+
+utility::string_t EndToEndDubbingRequestPayload::getMode() const
+{
+    return m_Mode.get();
+}
+
+void EndToEndDubbingRequestPayload::setMode(const utility::string_t& value)
+{
+    m_Mode = value;
+}
+
+bool EndToEndDubbingRequestPayload::modeIsSet() const
+{
+    return m_Mode.has_value();
+}
+
+void EndToEndDubbingRequestPayload::unsetMode()
+{
+    m_Mode.reset();
+}
+
+utility::string_t EndToEndDubbingRequestPayload::getPrompt() const
+{
+    return m_Prompt.get();
+}
+
+void EndToEndDubbingRequestPayload::setPrompt(const utility::string_t& value)
+{
+    m_Prompt = value;
+}
+
+bool EndToEndDubbingRequestPayload::promptIsSet() const
+{
+    return m_Prompt.has_value();
+}
+
+void EndToEndDubbingRequestPayload::unsetPrompt()
+{
+    m_Prompt.reset();
+}
 
 utility::string_t EndToEndDubbingRequestPayload::getProjectName() const
 {

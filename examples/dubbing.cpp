@@ -16,8 +16,6 @@ int main(int argc, char* argv[]) {
     CambAIClient client(apiKey);
 
 
-    // DubApi::createDubDubPost usually takes EndToEndDubbingRequestPayload?
-    
     auto dubPayload = std::make_shared<EndToEndDubbingRequestPayload>();
     dubPayload->setVideoUrl(utility::conversions::to_string_t("https://example.com/video.mp4"));
     
@@ -25,8 +23,11 @@ int main(int argc, char* argv[]) {
     srcLang->setValue(Languages::eLanguages::EN_US);
     dubPayload->setSourceLanguage(srcLang);
     
-    // Target Languages is list
-    // dubPayload->setTargetLanguages(...);
+    auto targetLang = std::make_shared<Languages>();
+    targetLang->setValue(Languages::eLanguages::ES_ES);
+    dubPayload->setTargetLanguage(targetLang);
+    // Leave mode and prompt unset to keep the standard pipeline.
+    // See agentic_dubbing.cpp for agent-directed dubbing.
     
     try {
         std::cout << "Starting Dubbing..." << std::endl;

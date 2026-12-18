@@ -133,16 +133,38 @@ auto task = client.getTextToAudioApi()->createTextToAudioTextToAudioPost(payload
 
 ### 4. End-to-End Dubbing
 
-Dub videos.
+Dub videos. Omit `mode` for the existing standard pipeline, or set `standard` explicitly.
 
 ```cpp
 auto payload = std::make_shared<EndToEndDubbingRequestPayload>();
-payload->setVideoUrl(utility::conversions::to_string_t("..."));
-payload->setSourceLanguage(Languages::eLanguages::EN_US);
-// setTargetLanguages...
+payload->setVideoUrl(utility::conversions::to_string_t("https://example.com/video.mp4"));
+auto source = std::make_shared<Languages>();
+source->setValue(Languages::eLanguages::EN_US);
+payload->setSourceLanguage(source);
+auto target = std::make_shared<Languages>();
+target->setValue(Languages::eLanguages::ES_ES);
+payload->setTargetLanguage(target);
 
-auto task = client.getDubApi()->createDubDubPost(payload);
+// Optional: let the dubbing agent translate, voice, review and render.
+payload->setMode(utility::conversions::to_string_t("agentic"));
+payload->setPrompt(utility::conversions::to_string_t("Keep the tone formal."));
+
+auto task = client.getDubApi()->endToEndDubbingDubPost(payload, boost::none);
 ```
+
+`mode` and `prompt` are sent only when set. The server accepts `standard` or `agentic`.
+`prompt` is optional direction for agentic mode and is ignored in standard mode.
+It does not replace `target_language` or `target_languages`. Agentic mode requires
+one of these fields, otherwise the API returns HTTP 400.
+
+Agentic task IDs start with `agent_`. Poll the same status method until `SUCCESS`
+or `ERROR`; agentic dubs may take minutes even for short clips. On success, use
+`run_id` with the unchanged dub-result method. Status `message` can contain a JSON
+object with `side`, `detail` and `agent`; read it via `getMessage()->toJson()`.
+
+See the [agentic example](examples/agentic_dubbing.cpp),
+[request model](docs/EndToEndDubbingRequestPayload.md) and [Dub API](docs/DubApi.md).
+Backend production rollout is pending; SDK release must wait for it.
 
 ## License
 

@@ -57,6 +57,18 @@ public:
     /// EndToEndDubbingRequestPayload members
 
 
+    /// Optional dubbing mode: standard (server default) or agentic.
+    utility::string_t getMode() const;
+    bool modeIsSet() const;
+    void unsetMode();
+    void setMode(const utility::string_t& value);
+
+    /// Optional direction used only in agentic mode, in addition to target languages.
+    utility::string_t getPrompt() const;
+    bool promptIsSet() const;
+    void unsetPrompt();
+    void setPrompt(const utility::string_t& value);
+
     utility::string_t getProjectName() const;
     bool projectNameIsSet() const;
     void unsetProject_name();
@@ -114,6 +126,10 @@ public:
 
 
 protected:
+    boost::optional<utility::string_t> m_Mode;
+
+    boost::optional<utility::string_t> m_Prompt;
+
     boost::optional<utility::string_t> m_Project_name;
 
     boost::optional<utility::string_t> m_Project_description;
