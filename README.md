@@ -167,7 +167,6 @@ object with `side`, `detail` and `agent`; read it via `getMessage()->toJson()`.
 
 See the [agentic example](examples/agentic_dubbing.cpp),
 [request model](docs/EndToEndDubbingRequestPayload.md) and [Dub API](docs/DubApi.md).
-Backend production rollout is pending; SDK release must wait for it.
 
 ## License
 

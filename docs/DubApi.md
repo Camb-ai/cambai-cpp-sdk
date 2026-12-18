@@ -37,4 +37,3 @@ On success, call `getDubbedRunInfoDubResultRunIdGet(runId)` for
 `GET /apis/dub-result/{run_id}`. This endpoint is unchanged.
 
 See the [agentic example](../examples/agentic_dubbing.cpp).
-Backend production rollout is pending; SDK release must wait for it.
